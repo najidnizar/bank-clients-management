@@ -14,6 +14,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { CustomersService } from '../../../api/onboarding';
+import { isHandledGlobally } from '../../../core/http/error.interceptor';
 
 // Used for both /customers/new and /customers/:id/edit.
 @Component({
@@ -88,7 +89,7 @@ export class CustomerForm {
           this.form.controls.email.markAsTouched();
         } else if (error.status === 400) {
           this.serverError.set('customers.create.invalid');
-        } else {
+        } else if (!isHandledGlobally(error)) {
           this.serverError.set(`${messages}.error`);
         }
       },

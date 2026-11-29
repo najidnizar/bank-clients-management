@@ -15,7 +15,9 @@
       <mat-label>{{ 'accounts.open.currency' | translate }}</mat-label>
       <mat-select formControlName="currencyCode">
         @for (currency of currencies; track currency) {
-          <mat-option [value]="currency">{{ 'accounts.currency.' + currency | translate }}</mat-option>
+          <mat-option [value]="currency">{{
+            'accounts.currency.' + currency | translate
+          }}</mat-option>
         }
       </mat-select>
     </mat-form-field>

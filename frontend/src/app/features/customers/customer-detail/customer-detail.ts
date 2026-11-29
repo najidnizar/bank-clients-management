@@ -13,6 +13,7 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { CustomersService } from '../../../api/onboarding';
 import { AuthService } from '../../../core/auth/auth.service';
+import { isHandledGlobally } from '../../../core/http/error.interceptor';
 import { LanguageService } from '../../../core/i18n/language.service';
 import { ConfirmDialog, ConfirmDialogData } from '../../../shared/confirm-dialog/confirm-dialog';
 import { StatusBadge } from '../../../shared/status-badge/status-badge';
@@ -98,6 +99,9 @@ export class CustomerDetail {
       },
       error: (error: HttpErrorResponse) => {
         this.busy.set(false);
+        if (isHandledGlobally(error)) {
+          return;
+        }
         const key =
           error.status === 409 ? 'customers.actions.notAllowed' : 'customers.actions.error';
         this.snackBar.open(this.translate.instant(key), undefined, { duration: 6000 });

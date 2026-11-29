@@ -7,6 +7,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatSelectModule } from '@angular/material/select';
 import { TranslatePipe } from '@ngx-translate/core';
 import { DocumentResponse, DocumentsService } from '../../../api/document';
+import { isHandledGlobally } from '../../../core/http/error.interceptor';
 
 export interface UploadDocumentDialogData {
   customerId: string;
@@ -67,9 +68,11 @@ export class UploadDocumentDialog {
         next: (document) => this.dialogRef.close(document),
         error: (error: HttpErrorResponse) => {
           this.saving.set(false);
-          this.errorKey.set(
-            error.status === 413 ? 'documents.upload.tooLarge' : 'documents.upload.error',
-          );
+          if (error.status === 413) {
+            this.errorKey.set('documents.upload.tooLarge');
+          } else if (!isHandledGlobally(error)) {
+            this.errorKey.set('documents.upload.error');
+          }
         },
       });
   }

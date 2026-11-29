@@ -1,9 +1,10 @@
 import { Component, inject } from '@angular/core';
-import { httpResource } from '@angular/common/http';
+import { HttpContext, httpResource } from '@angular/common/http';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '../../core/auth/auth.service';
+import { HANDLED_ERRORS } from '../../core/http/error.interceptor';
 
 @Component({
   selector: 'app-home',
@@ -14,5 +15,9 @@ import { AuthService } from '../../core/auth/auth.service';
 export class Home {
   protected readonly auth = inject(AuthService);
 
-  protected readonly apiStatus = httpResource.text(() => '/api/v1/customers/ping');
+  // A reachability probe: the card shows the result, so no global error message.
+  protected readonly apiStatus = httpResource.text(() => ({
+    url: '/api/v1/customers/ping',
+    context: new HttpContext().set(HANDLED_ERRORS, 'all'),
+  }));
 }

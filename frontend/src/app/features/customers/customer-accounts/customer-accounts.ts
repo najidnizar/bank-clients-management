@@ -11,6 +11,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatTableModule } from '@angular/material/table';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { AccountResponse, AccountsService } from '../../../api/account';
+import { isHandledGlobally } from '../../../core/http/error.interceptor';
 import { LanguageService } from '../../../core/i18n/language.service';
 import { ConfirmDialog, ConfirmDialogData } from '../../../shared/confirm-dialog/confirm-dialog';
 import { StatusBadge } from '../../../shared/status-badge/status-badge';
@@ -121,6 +122,9 @@ export class CustomerAccounts {
         this.accounts.reload();
       },
       error: (error: HttpErrorResponse) => {
+        if (isHandledGlobally(error)) {
+          return;
+        }
         const key = error.status === 409 ? 'accounts.manage.notAllowed' : 'accounts.manage.error';
         this.snackBar.open(this.translate.instant(key), undefined, { duration: 6000 });
       },

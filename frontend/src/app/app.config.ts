@@ -21,6 +21,7 @@ import {
 } from 'keycloak-angular';
 import { environment } from '../environments/environment';
 import { routes } from './app.routes';
+import { errorInterceptor } from './core/http/error.interceptor';
 import { DEFAULT_LANGUAGE } from './core/i18n/language';
 import { LanguageService } from './core/i18n/language.service';
 import { TranslatedTitleStrategy } from './core/i18n/translated-title.strategy';
@@ -56,7 +57,7 @@ export const appConfig: ApplicationConfig = {
       providers: [AutoRefreshTokenService, UserActivityService],
     }),
     { provide: INCLUDE_BEARER_TOKEN_INTERCEPTOR_CONFIG, useValue: [apiCondition] },
-    provideHttpClient(withInterceptors([includeBearerTokenInterceptor])),
+    provideHttpClient(withInterceptors([includeBearerTokenInterceptor, errorInterceptor])),
     // Relative URLs (/api/...): same origin as the app, proxied to the gateway.
     provideOnboardingApi(''),
     provideAccountApi(''),
