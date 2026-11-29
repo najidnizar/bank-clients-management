@@ -15,6 +15,11 @@ export function isHandledGlobally(error: HttpErrorResponse): boolean {
 }
 
 export const errorInterceptor: HttpInterceptorFn = (request, next) => {
+  // Checked before injecting anything: the translation files are loaded while TranslateService
+  // is being created, and injecting it here at that moment would be a circular dependency.
+  if (!request.url.startsWith('/api/')) {
+    return next(request);
+  }
   const snackBar = inject(MatSnackBar);
   const translate = inject(TranslateService);
   const auth = inject(AuthService);
@@ -23,7 +28,6 @@ export const errorInterceptor: HttpInterceptorFn = (request, next) => {
     catchError((error: unknown) => {
       if (
         error instanceof HttpErrorResponse &&
-        request.url.startsWith('/api/') &&
         isHandledGlobally(error) &&
         !isHandledByCaller(request.context.get(HANDLED_ERRORS), error.status)
       ) {

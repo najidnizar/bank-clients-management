@@ -240,6 +240,20 @@ services:
       - kafka
       - service-discovery
 
+  frontend:
+    profiles: [ "apps" ]
+    build: ../../frontend
+    container_name: bank-frontend
+    restart: on-failure
+    ports:
+      - "8090:8080"
+    environment:
+      API_GATEWAY_URL: http://customer-api-gateway:8088
+      # Reached by the browser, hence the host URL
+      KEYCLOAK_URL: http://localhost:8180
+    depends_on:
+      - customer-api-gateway
+
 volumes:
   postgres_data:
   customer_kyc_postgres_data:
