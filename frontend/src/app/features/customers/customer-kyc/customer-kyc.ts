@@ -10,6 +10,7 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { KycCaseResponse, KycCasesService } from '../../../api/kyc';
+import { isHandledGlobally } from '../../../core/http/error.interceptor';
 import { LanguageService } from '../../../core/i18n/language.service';
 import { ConfirmDialog, ConfirmDialogData } from '../../../shared/confirm-dialog/confirm-dialog';
 import { StatusBadge } from '../../../shared/status-badge/status-badge';
@@ -90,6 +91,9 @@ export class CustomerKyc {
         this.kycCase.reload();
       },
       error: (error: HttpErrorResponse) => {
+        if (isHandledGlobally(error)) {
+          return;
+        }
         const key = error.status === 409 ? 'kyc.manage.notAllowed' : 'kyc.manage.error';
         this.snackBar.open(this.translate.instant(key), undefined, { duration: 6000 });
       },

@@ -21,6 +21,10 @@ export class AuthService {
     return this.roles().includes(role);
   }
 
+  login(): Promise<void> {
+    return this.keycloak.login();
+  }
+
   logout(): Promise<void> {
     return this.keycloak.logout({ redirectUri: window.location.origin + '/' });
   }

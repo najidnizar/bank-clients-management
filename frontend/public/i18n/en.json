@@ -129,7 +129,8 @@
     "emailAlreadyUsed": "This email address is already used by another customer"
   },
   "common": {
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "close": "Close"
   },
   "accounts": {
     "title": "Accounts",
@@ -261,5 +262,11 @@
       "success": "Document {{name}} added",
       "error": "The document could not be uploaded. Please try again."
     }
+  },
+  "errors": {
+    "network": "The server cannot be reached. Check your connection and try again.",
+    "forbidden": "You are not allowed to do this.",
+    "unavailable": "The service is temporarily unavailable. Please try again in a moment.",
+    "server": "A technical error occurred. Please try again later."
   }
 }

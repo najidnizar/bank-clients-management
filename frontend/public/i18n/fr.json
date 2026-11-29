@@ -129,7 +129,8 @@
     "emailAlreadyUsed": "Cette adresse e-mail est déjà utilisée par un autre client"
   },
   "common": {
-    "cancel": "Annuler"
+    "cancel": "Annuler",
+    "close": "Fermer"
   },
   "accounts": {
     "title": "Comptes",
@@ -261,5 +262,11 @@
       "success": "Document {{name}} ajouté",
       "error": "Impossible d'envoyer le document. Veuillez réessayer."
     }
+  },
+  "errors": {
+    "network": "Le serveur est injoignable. Vérifiez votre connexion et réessayez.",
+    "forbidden": "Vous n'avez pas les droits pour cette action.",
+    "unavailable": "Le service est momentanément indisponible. Réessayez dans quelques instants.",
+    "server": "Une erreur technique est survenue. Réessayez plus tard."
   }
 }

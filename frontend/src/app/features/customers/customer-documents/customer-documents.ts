@@ -1,4 +1,5 @@
 import { DatePipe, DecimalPipe, DOCUMENT } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, input } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
@@ -9,6 +10,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatTableModule } from '@angular/material/table';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { DocumentResponse, DocumentsService } from '../../../api/document';
+import { isHandledGlobally } from '../../../core/http/error.interceptor';
 import { LanguageService } from '../../../core/i18n/language.service';
 import { StatusBadge } from '../../../shared/status-badge/status-badge';
 import {
@@ -87,10 +89,13 @@ export class CustomerDocuments {
         link.click();
         URL.revokeObjectURL(url);
       },
-      error: () =>
-        this.snackBar.open(this.translate.instant('documents.download.error'), undefined, {
-          duration: 6000,
-        }),
+      error: (error: HttpErrorResponse) => {
+        if (!isHandledGlobally(error)) {
+          this.snackBar.open(this.translate.instant('documents.download.error'), undefined, {
+            duration: 6000,
+          });
+        }
+      },
     });
   }
 }

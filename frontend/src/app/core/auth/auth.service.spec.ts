@@ -7,6 +7,7 @@ describe('AuthService', () => {
     const keycloak = {
       tokenParsed: { preferred_username: username },
       realmAccess: { roles: realmRoles },
+      login: vi.fn().mockResolvedValue(undefined),
       logout: vi.fn().mockResolvedValue(undefined),
     };
     TestBed.configureTestingModule({ providers: [{ provide: Keycloak, useValue: keycloak }] });
@@ -27,6 +28,12 @@ describe('AuthService', () => {
     const { service } = setup('compliance', ['COMPLIANCE_OFFICER']);
     expect(service.hasRole('COMPLIANCE_OFFICER')).toBe(true);
     expect(service.hasRole('ADMIN')).toBe(false);
+  });
+
+  it('sends the user to the login page', async () => {
+    const { service, keycloak } = setup('advisor', ['ADVISOR']);
+    await service.login();
+    expect(keycloak.login).toHaveBeenCalled();
   });
 
   it('logs out and comes back to the application', async () => {
