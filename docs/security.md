@@ -52,7 +52,7 @@ sequenceDiagram
 | Role | In this project |
 |---|---|
 | **Resource owner** | The user (an advisor, a compliance officer...) |
-| **Client** | The application asking for a token: Bruno / curl (`bank-cli`), later the frontend (`bank-frontend`) |
+| **Client** | The application asking for a token: Bruno / curl (`bank-cli`), the Angular frontend (`bank-frontend`) |
 | **Authorization server** | Keycloak |
 | **Resource server** | The API gateway and the microservices, which accept tokens |
 
@@ -105,7 +105,7 @@ Validation is **stateless**: no session, no database, no call to Keycloak per re
 
 | Grant | Used for | In this project |
 |---|---|---|
-| **Authorization code + PKCE** | Browser and mobile apps: the user logs in on Keycloak's page, the app receives a one-time code and exchanges it for tokens. PKCE proves that the app exchanging the code is the one that started the login. | `bank-frontend` (planned frontend) |
+| **Authorization code + PKCE** | Browser and mobile apps: the user logs in on Keycloak's page, the app receives a one-time code and exchanges it for tokens. PKCE proves that the app exchanging the code is the one that started the login. | `bank-frontend` (Angular frontend) |
 | **Client credentials** | A service calling another service **on its own behalf**, with no user | Not used yet |
 | **Password** (resource owner password credentials) | The client sends the user's username and password itself. **Deprecated** (removed from OAuth 2.1) because the client sees the password. | `bank-cli`, **local development only** |
 
@@ -137,7 +137,7 @@ Validation is **stateless**: no session, no database, no call to Keycloak per re
 | Roles | `ADVISOR`, `COMPLIANCE_OFFICER`, `ADMIN` |
 | Users (password = user name) | `advisor` (ADVISOR), `compliance` (COMPLIANCE_OFFICER), `admin` (all three) |
 | Client `bank-cli` | Public, password grant — Bruno / curl in development |
-| Client `bank-frontend` | Public, authorization code + PKCE (`S256`), redirects to `localhost:4200` and `localhost:5173` |
+| Client `bank-frontend` | Public, authorization code + PKCE (`S256`), redirects to `localhost:4200` (`ng serve`), `localhost:5173` and `localhost:8090` (frontend container) |
 | Audience mapper | Adds `bank-api` to the `aud` claim of tokens from both clients |
 | Access token lifetime | 15 minutes |
 

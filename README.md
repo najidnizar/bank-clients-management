@@ -17,7 +17,7 @@ Microservices platform for the **customer lifecycle of a retail bank**: onboardi
 - **Observability**: distributed tracing (**OpenTelemetry → Tempo**), metrics (**Prometheus**), **Grafana** dashboard
 - **Docker** multi-stage images, one-command startup, **GitHub Actions CI**, **Testcontainers** tests
 - **Kubernetes**: Helm chart for the services, StatefulSets for the infrastructure, probes, Gateway API entry point — [docs/kubernetes.md](docs/kubernetes.md)
-- **Angular 22 frontend** (in progress): Keycloak login with PKCE, role-aware UI, French / English — [docs/frontend.md](docs/frontend.md)
+- **Angular 22 frontend**: Keycloak login with PKCE, role-aware screens for customers, KYC, accounts and documents, French / English, generated API clients, nginx image — [docs/frontend.md](docs/frontend.md)
 
 ## Architecture
 
@@ -50,6 +50,8 @@ Each service owns its PostgreSQL database. All services register in Eureka. Desi
 cd infrastructure/docker
 docker compose --profile apps up -d --build
 ```
+
+Then open the frontend at http://localhost:8090 (users: `advisor`, `compliance`, `admin`; password = username).
 
 ### Demo data
 
@@ -90,7 +92,7 @@ Or run everything on a local **Kubernetes** cluster: see [docs/kubernetes.md](do
 - [x] Docker and CI
 - [x] Security: Keycloak, OAuth 2.0 / JWT, role-based access
 - [x] Kubernetes deployment (Helm, Gateway API)
-- [ ] Frontend (React and / or Angular)
+- [x] Angular frontend
 - [ ] Public demo on the cloud (k3s, HTTPS)
 
 Known issues and technical debt are tracked in [docs/known-issues.md](docs/known-issues.md).
