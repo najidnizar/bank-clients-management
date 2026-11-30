@@ -19,8 +19,8 @@ import {
   provideKeycloak,
   withAutoRefreshToken,
 } from 'keycloak-angular';
-import { environment } from '../environments/environment';
 import { routes } from './app.routes';
+import { AppConfig } from './core/config/app-config';
 import { errorInterceptor } from './core/http/error.interceptor';
 import { DEFAULT_LANGUAGE } from './core/i18n/language';
 import { LanguageService } from './core/i18n/language.service';
@@ -37,42 +37,44 @@ const apiCondition = createInterceptorCondition<IncludeBearerTokenCondition>({
   urlPattern: /^\/api\//,
 });
 
-export const appConfig: ApplicationConfig = {
-  providers: [
-    provideBrowserGlobalErrorListeners(),
-    provideKeycloak({
-      config: environment.keycloak,
-      initOptions: {
-        onLoad: 'login-required',
-        pkceMethod: 'S256',
-        checkLoginIframe: false, // needs third-party cookies, blocked by browsers
-      },
-      features: [
-        withAutoRefreshToken({
-          onInactivityTimeout: 'logout',
-          sessionTimeout: 15 * 60 * 1000,
-          logoutOptions: { redirectUri: window.location.origin + '/' },
-        }),
-      ],
-      providers: [AutoRefreshTokenService, UserActivityService],
-    }),
-    { provide: INCLUDE_BEARER_TOKEN_INTERCEPTOR_CONFIG, useValue: [apiCondition] },
-    provideHttpClient(withInterceptors([includeBearerTokenInterceptor, errorInterceptor])),
-    // Relative URLs (/api/...): same origin as the app, proxied to the gateway.
-    provideOnboardingApi(''),
-    provideAccountApi(''),
-    provideRouter(routes, withComponentInputBinding()),
-    { provide: TitleStrategy, useClass: TranslatedTitleStrategy },
-    provideTranslateService({
-      loader: provideTranslateHttpLoader({ prefix: '/i18n/', suffix: '.json' }),
-      fallbackLang: DEFAULT_LANGUAGE,
-    }),
-    // Load the translations before the first render.
-    provideAppInitializer(() => inject(LanguageService).init()),
-    // index.html loads Material Symbols, not the legacy Material Icons font.
-    { provide: MAT_ICON_DEFAULT_OPTIONS, useValue: { fontSet: 'material-symbols-outlined' } },
-    { provide: MatPaginatorIntl, useClass: TranslatedPaginatorIntl },
-    provideKycApi(''),
-    provideDocumentApi(''),
-  ],
-};
+export function createAppConfig(config: AppConfig): ApplicationConfig {
+  return {
+    providers: [
+      provideBrowserGlobalErrorListeners(),
+      provideKeycloak({
+        config: config.keycloak,
+        initOptions: {
+          onLoad: 'login-required',
+          pkceMethod: 'S256',
+          checkLoginIframe: false, // needs third-party cookies, blocked by browsers
+        },
+        features: [
+          withAutoRefreshToken({
+            onInactivityTimeout: 'logout',
+            sessionTimeout: 15 * 60 * 1000,
+            logoutOptions: { redirectUri: window.location.origin + '/' },
+          }),
+        ],
+        providers: [AutoRefreshTokenService, UserActivityService],
+      }),
+      { provide: INCLUDE_BEARER_TOKEN_INTERCEPTOR_CONFIG, useValue: [apiCondition] },
+      provideHttpClient(withInterceptors([includeBearerTokenInterceptor, errorInterceptor])),
+      // Relative URLs (/api/...): same origin as the app, proxied to the gateway.
+      provideOnboardingApi(''),
+      provideAccountApi(''),
+      provideRouter(routes, withComponentInputBinding()),
+      { provide: TitleStrategy, useClass: TranslatedTitleStrategy },
+      provideTranslateService({
+        loader: provideTranslateHttpLoader({ prefix: '/i18n/', suffix: '.json' }),
+        fallbackLang: DEFAULT_LANGUAGE,
+      }),
+      // Load the translations before the first render.
+      provideAppInitializer(() => inject(LanguageService).init()),
+      // index.html loads Material Symbols, not the legacy Material Icons font.
+      { provide: MAT_ICON_DEFAULT_OPTIONS, useValue: { fontSet: 'material-symbols-outlined' } },
+      { provide: MatPaginatorIntl, useClass: TranslatedPaginatorIntl },
+      provideKycApi(''),
+      provideDocumentApi(''),
+    ],
+  };
+}
