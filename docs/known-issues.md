@@ -22,11 +22,14 @@ Tracked here so nothing is lost; each item is a candidate for a dedicated branch
 
 - [ ] Document and account services only log customer events.
 - [ ] Document review workflow (`VALIDATED`, `REJECTED`, `EXPIRED`) is defined but not implemented.
-- [ ] No authentication / authorization (planned: Keycloak, OAuth2 / JWT).
+- [x] ~~No authentication / authorization~~ Done: Keycloak, OAuth 2.0 / JWT, role-based access.
+- [ ] Document upload does not check that the customer exists (no call to the onboarding service).
 
 ## API design
 
 - [ ] **Paginated responses serialize `PageImpl` as-is** (`pageable`, `sort`, `empty`... leak into the JSON of `GET /api/v1/customers`). This format is not stable across Spring Data versions. Fix: `@EnableSpringDataWebSupport(pageSerializationMode = VIA_DTO)` or return `PagedModel`.
+
+- [ ] **Required fields are not declared in the OpenAPI contracts**: every field of the generated TypeScript models is optional, hence non-null assertions (`id!`) in the frontend. Fix: `@Schema(requiredMode = REQUIRED)` or `@NotNull` on the response DTOs.
 
 ## Cleanup
 

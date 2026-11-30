@@ -87,5 +87,7 @@ Identity documents uploaded for a customer. Metadata (type, file name, content t
 
 **Rules**
 - A document is created with status `UPLOADED`.
-- Downloads go through a **pre-signed MinIO URL valid for 15 minutes**: the service never streams files itself and the storage is never exposed directly.
+- Documents of a customer are listed newest first.
+- Downloads are **streamed by the service** after the access check, and each download is logged with the user (audit). The storage is never exposed. A pre-signed URL was rejected: it is a bearer link that anyone holding it can use until it expires, and it cannot be revoked.
+- Files up to 10 MB; the bucket is created on the first upload if missing.
 - The review workflow (`VALIDATED`, `REJECTED`, `EXPIRED`) is defined but not implemented yet.
