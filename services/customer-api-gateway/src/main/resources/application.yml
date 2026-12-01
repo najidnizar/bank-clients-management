@@ -50,7 +50,7 @@ eureka:
   instance:
     prefer-ip-address: true
 
-# Health endpoints used by the Kubernetes probes: /actuator/health/liveness and /actuator/health/readiness
+# Liveness and readiness health endpoints: /actuator/health/liveness and /actuator/health/readiness
 management:
   endpoints:
     web:

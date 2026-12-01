@@ -6,7 +6,7 @@
 #
 # Usage (from the repository root, with the stack running in Docker Compose):
 #   ./scripts/seed-demo-data.sh
-#   GATEWAY_URL=http://api.localhost ./scripts/seed-demo-data.sh   # other environment
+#   GATEWAY_URL=https://<gateway host> ./scripts/seed-demo-data.sh   # other environment
 set -euo pipefail
 
 GATEWAY_URL="${GATEWAY_URL:-http://localhost:8088}"
