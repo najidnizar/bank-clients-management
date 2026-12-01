@@ -130,7 +130,7 @@ Problem: an account must not be opened for an unknown customer. This needs an an
 **To do**
 - Client credentials for calls without a user; rate limiting; production Keycloak and secrets management.
 
-## 7. Kubernetes (7–9 November 2026)
+## 7. Kubernetes (7–9 November 2026, removed 1 December 2026, see §10)
 
 **Decided**
 - Local kind cluster; infrastructure as StatefulSets with headless Services and one volume per pod; Keycloak realm from a ConfigMap built from the same JSON as Compose.
@@ -192,6 +192,18 @@ Problem: an account must not be opened for an unknown customer. This needs an an
 **Decided**
 - Architecture decision records, domain model, security, Kubernetes, frontend and known-issues documents merged into this single analysis log; the README covers architecture, system design and how to run the project.
 
+## 10. Kubernetes removed (1 December 2026)
+
+Problem: the local kind cluster reproduced Docker Compose with more configuration. It showed manifests and a Helm chart, but none of what Kubernetes is used for (rolling updates, self-healing, scaling, managed configuration and secrets, TLS, continuous deployment).
+
+**Decided**
+- Remove `infrastructure/kubernetes/` from `main`; the previous setup is kept in the Git tag `k8s-kind`.
+- Reintroduce Kubernetes with the public cloud deployment (k3s on a VM), where it adds value: HTTPS, deployment from CI with immutable image tags and rollback, zero-downtime rollouts, autoscaling under load, Eureka replaced by Kubernetes Services.
+- Keep the multi-architecture images and the liveness / readiness endpoints, useful for any container platform.
+
+**Rejected**
+- Keeping a local cluster that duplicates Compose: no visible benefit, more to maintain.
+
 ---
 
 ## Backlog
@@ -224,4 +236,4 @@ Problem: an account must not be opened for an unknown customer. This needs an an
 
 **Product**
 - AI features (KYC document analysis, MCP server exposing the API to an agent), specs first
-- Public cloud demo (k3s, HTTPS), demo video
+- Public cloud demo on Kubernetes (k3s, HTTPS, Helm, deployment from CI, rollout and autoscaling scenarios, no Eureka), demo video

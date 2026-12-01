@@ -5,7 +5,7 @@
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1-brightgreen)
 ![Angular](https://img.shields.io/badge/Angular-22-red)
 
-A banking back office for the **customer lifecycle**: onboarding, KYC compliance, identity documents and account opening — **Spring Boot microservices**, **Kafka**, **Keycloak**, an **Angular** frontend, observability, Docker, Kubernetes and CI.
+A banking back office for the **customer lifecycle**: onboarding, KYC compliance, identity documents and account opening — **Spring Boot microservices**, **Kafka**, **Keycloak**, an **Angular** frontend, observability, Docker and CI.
 
 Built as a portfolio project: every choice is an enterprise standard, sized to the need, and its reasoning is recorded in the **[analysis log](docs/ANALYSIS.md)**.
 
@@ -59,7 +59,7 @@ What is in place, then what remains to do. Reasoning and trade-offs: [analysis l
 
 **Delivery**
 - Multi-stage, **non-root** images (amd64 + arm64) published to GHCR with immutable `sha-` tags
-- CI on every push: build, tests, images; Docker Compose for development; **Kubernetes** with Helm, StatefulSets, probes, Gateway API
+- CI on every push: build, tests, images; one-command startup with Docker Compose
 - Frontend image configured at runtime (**build once, deploy anywhere**)
 
 ### To do
@@ -71,7 +71,7 @@ What is in place, then what remains to do. Reasoning and trade-offs: [analysis l
 - Client credentials for background calls, **BFF** for the browser, rate limiting, production Keycloak and secrets management
 - Tracing through Kafka, centralized logs (Loki), dashboards provisioned as code
 - Kafka integration test, **Playwright** end-to-end tests in CI, ArchUnit, coverage and static analysis
-- Public cloud demo (k3s, HTTPS); **virtual threads** (Java 25)
+- **Kubernetes** deployment of a public demo (k3s, HTTPS, deployment from CI, zero-downtime rollout, autoscaling, Eureka replaced by Kubernetes services); **virtual threads** (Java 25)
 
 ## Quick start
 
@@ -89,7 +89,7 @@ cd ../.. && ./scripts/seed-demo-data.sh         # 30 customers, 14 accounts, thr
 | Keycloak | http://localhost:8180 (`admin` / `admin`) |
 | Grafana / Eureka | http://localhost:3000 · http://localhost:8761 |
 
-Development: `docker compose up -d` (infrastructure only), services from the IDE with the `local` profile, frontend with `ng serve` in `frontend/` (port 4200, `/api` proxied). Tests: `./mvnw verify` per service (Docker needed for Testcontainers), `ng test` for the frontend. Kubernetes: `infrastructure/kubernetes/cluster-up.sh` then `deploy-services.sh` (kind, Helm, Gateway API).
+Development: `docker compose up -d` (infrastructure only), services from the IDE with the `local` profile, frontend with `ng serve` in `frontend/` (port 4200, `/api` proxied). Tests: `./mvnw verify` per service (Docker needed for Testcontainers), `ng test` for the frontend.
 
 ## Services
 
@@ -110,7 +110,7 @@ Access rules: any authenticated user reads; `ADVISOR` creates customers, opens a
 ```
 services/          6 Spring Boot services (Java 25, Maven)
 frontend/          Angular 22 application, Dockerfile, nginx configuration
-infrastructure/    docker/ (Compose, Keycloak realm, monitoring) · kubernetes/ (kind, Helm, Gateway API)
+infrastructure/    Docker Compose, Keycloak realm, Kafka and monitoring configuration
 scripts/           demo data, tokens, pull requests
 bruno/             API collection with automatic tokens
 docs/              ANALYSIS.md — decisions, history and backlog
